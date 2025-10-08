@@ -1,0 +1,127 @@
+@use "../../../assets/styles/mixin" as *;
+@use "../../../assets/styles/variables" as *;
+
+.footerWrapper {
+  background-color: $color-blue;
+}
+.footer {
+  padding: 6rem 0 7rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4rem;
+  }
+  &__block {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    button {
+      color: $color-white;
+      text-transform: uppercase;
+      font-size: $fz16px;
+      margin-bottom: 2.5rem;
+      padding: 0.3rem;
+      transition: 0.1s all ease-in;
+      &:hover {
+        color: $color-blue;
+        background-color: $color-white;
+        border-radius: 0.5rem;
+      }
+    }
+  }
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+    align-items: end;
+    color: $color-white;
+    font-size: $fz14px;
+    p {
+      text-align: end;
+    }
+    a {
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: 0.2 all ease-in-out;
+      padding: 0.2rem;
+      &:hover {
+        color: $color-blue;
+        background-color: $color-white;
+        border-radius: 0.5rem;
+      }
+    }
+  }
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  row-gap: 1.5rem;
+  a {
+    color: $color-white;
+    font-size: $fz14px;
+    transition: 0.1s all ease-in;
+    &:hover {
+      color: grey;
+    }
+  }
+}
+
+@media (width < 1200px) {
+  .footer {
+    padding: 3rem 0;
+    &__block {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 4rem;
+    }
+    &__contacts {
+      width: 100%;
+      grid-column: 1/-1;
+      grid-row: 2/3;
+      align-items: center;
+    }
+  }
+  .content {
+    row-gap: 1rem;
+  }
+}
+
+@media (width < 700px) {
+  .footer {
+    padding: 2rem 0;
+    &__block {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      row-gap: 4rem;
+      align-items: center;
+      button {
+        color: $color-blue;
+        background-color: $color-white;
+        border-radius: 0.5rem;
+      }
+    }
+    &__contacts {
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      row-gap: 1.5rem;
+      align-items: center;
+      color: $color-white;
+      font-size: $fz14px;
+      grid-row: 4;
+      border-top: 0.1rem solid $color-white;
+    }
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 1.5rem;
+  }
+}

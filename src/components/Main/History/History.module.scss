@@ -1,0 +1,233 @@
+@use "../../../assets/styles/mixin" as *;
+@use "../../../assets/styles/variables" as *;
+
+.wrapper {
+  background-color: $color-blue;
+  min-height: 79.8rem;
+  padding: 12rem 0 5rem 0;
+}
+.company {
+  @include flex-box;
+  column-gap: 12rem;
+  flex-wrap: wrap;
+  &__history {
+    h2 {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 140%;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: $color-white;
+    }
+  }
+  &__info {
+    h3 {
+      color: $color-white;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 3rem;
+    }
+    p {
+      max-width: 52.6rem;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 200%;
+      color: $color-white;
+      height: 50rem;
+      overflow: hidden;
+      text-align: justify;
+    }
+  }
+  &__wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  &__images {
+    position: relative;
+    max-width: 100%;
+    margin-bottom: 7rem;
+    button {
+      position: relative;
+      @include flex-box;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border: 0.2rem solid transparent;
+      cursor: pointer;
+      span {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        background-color: $color-white;
+      }
+      &::after {
+        position: absolute;
+        font-size: 2.4rem;
+        color: $color-white;
+      }
+    }
+    .btn1 {
+      position: absolute;
+      bottom: -16px;
+      left: -14px;
+      &::after {
+        content: "2021";
+        left: 4rem;
+        top: 0rem;
+      }
+    }
+    .btn2 {
+      position: absolute;
+      bottom: 82px;
+      left: 113px;
+      &::after {
+        content: "2022";
+        left: -1.5rem;
+        top: -4rem;
+      }
+    }
+    .btn3 {
+      position: absolute;
+      bottom: 93px;
+      left: 240px;
+      &::after {
+        content: "2023";
+        left: -1rem;
+        bottom: -4rem;
+      }
+    }
+    .btn4 {
+      position: absolute;
+      bottom: 210px;
+      left: 322px;
+      &::after {
+        content: "2024";
+        left: -7rem;
+        top: 0rem;
+      }
+    }
+    .btn5 {
+      position: absolute;
+      bottom: 272px;
+      left: 450px;
+      &::after {
+        content: "2025";
+        left: -1rem;
+        bottom: -4rem;
+      }
+    }
+    .btn6 {
+      position: absolute;
+      bottom: 370px;
+      left: 592px;
+      &::after {
+        content: "2026";
+        left: -7rem;
+        top: 0rem;
+      }
+    }
+    .not-active {
+      background-color: $color-white;
+      span {
+        display: block;
+        background-color: $color-blue;
+      }
+    }
+    .active {
+      background-color: $button-color;
+      border-color: $color-white;
+    }
+  }
+}
+.info {
+  &__block {
+    @include flex-box;
+    column-gap: 2rem;
+    margin-bottom: 2rem;
+    input {
+      width: 2rem;
+      height: 2rem;
+    }
+    label {
+      font-size: $fz16px;
+      color: $color-white;
+    }
+  }
+}
+
+@media (width < 1278px) {
+  .company {
+    justify-content: center;
+    flex-direction: column;
+    row-gap: 2rem;
+  }
+}
+@media (width < 740px) {
+  .company {
+    &__info {
+      width: 100%;
+      p {
+        max-width: 100%;
+      }
+    }
+    &__history {
+      h2 {
+        font-size: 2.5rem;
+      }
+    }
+    &__images {
+      width: 37rem;
+      img {
+        width: 37rem;
+      }
+      button {
+        width: 2rem;
+        height: 2rem;
+        span {
+          width: 0.8rem;
+          height: 0.8rem;
+        }
+        &::after {
+          position: absolute;
+          font-size: 2rem;
+        }
+      }
+      .btn1 {
+        left: -1rem;
+        top: 22rem;
+      }
+
+      .btn2 {
+        left: 4.5rem;
+        top: 17rem;
+      }
+
+      .btn3 {
+        left: 16rem;
+        bottom: 6rem;
+      }
+
+      .btn4 {
+        left: 20rem;
+        top: 8rem;
+      }
+
+      .btn5 {
+        left: 29rem;
+        bottom: 17rem;
+      }
+
+      .btn6 {
+        left: 36rem;
+        top: -1rem;
+      }
+    }
+    .wrapper {
+      padding: 5rem 0;
+    }
+    .active {
+      border: 0.1rem solid $color-white;
+    }
+  }
+}

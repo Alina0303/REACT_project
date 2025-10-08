@@ -1,0 +1,108 @@
+@use "../../../assets/styles/mixin" as *;
+@use "../../../assets/styles/variables" as *;
+
+.news {
+  padding: 13rem 0;
+}
+.news-header {
+  @include flex-box;
+  justify-content: space-between;
+  margin-bottom: 10rem;
+  h2 {
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 3.6rem;
+    color: #333;
+  }
+  button {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 1.8rem;
+    line-height: 140%;
+    color: $color-blue;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    &:hover {
+      background-color: $color-blue;
+      color: $color-white;
+    }
+    &:active {
+      transform: scale(0.9);
+    }
+  }
+}
+
+.news-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(29.6rem, 1fr));
+  grid-gap: 2.4rem;
+}
+.news-wrapper {
+  position: relative;
+  padding: 2.5rem 3rem;
+  min-height: 34rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: 0.2s ease;
+  box-shadow: 0.3rem 0.6rem 2.6rem 0rem rgba(0, 0, 0, 0.75);
+  &:hover {
+    transform: scale(1.1);
+  }
+  &:hover .description {
+    opacity: 100%;
+  }
+}
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(19, 61, 141, 0.75);
+  z-index: 2;
+  &:hover {
+    background-color: transparent;
+  }
+}
+.image-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.news-title-block {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  column-gap: 1.5rem;
+  .title {
+    font-weight: medium;
+    font-size: $fz16px;
+    line-height: 140%;
+    color: $color-white;
+  }
+  .description {
+    font-weight: 400;
+    font-size: $fz14px;
+    line-height: 140%;
+    color: $color-white;
+    opacity: 75%;
+  }
+}
+.news-button {
+  position: relative;
+  z-index: 10;
+  background-color: $button-color;
+  padding: 1rem 1.2rem;
+  font-weight: medium;
+  font-size: $fz14px;
+  line-height: 140%;
+  color: $color-white;
+  opacity: 0.75;
+}
